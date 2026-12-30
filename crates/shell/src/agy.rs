@@ -50,7 +50,7 @@ mod tests {
     use smooth_core::usage::Window;
 
     fn sample() -> Plan {
-        let w = Window { label: String::new(), length: 18000, used: 57., resets_at: 1000 };
+        let w = Window { label: String::new(), length: 18000, used: 57., resets_at: 1000, worth: None };
         Plan { id: "agy-Gemini".into(), windows: vec![w], seen: 100, ..Default::default() }
     }
 

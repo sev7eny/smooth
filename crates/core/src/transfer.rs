@@ -76,7 +76,7 @@ impl Config {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::config::Seat;
+    use crate::config::Showing;
     use crate::subscription::{Cycle, Expiry, TRIPO};
 
     #[test]
@@ -86,7 +86,7 @@ mod tests {
         a.bar.floating_panels = true;
         a.bar.icon_size = 30.0;
         a.bar.toggle_tray_pin("music");
-        a.ai.tripo = Seat::Bar;
+        a.ai.tripo = Showing::Bar;
         a.ai.magpie = true;
         a.ai.antigravity = true;
         a.ai.set_cycle(TRIPO, Cycle::Monthly);
@@ -129,7 +129,7 @@ mod tests {
         a.general.language = "zh".into();
         a.ai.magpie = true;
         a.ai.antigravity = true;
-        a.ai.tripo = Seat::Bar;
+        a.ai.tripo = Showing::Bar;
         a.ai.tripo_auto = true;
         a.ai.set_cycle(TRIPO, Cycle::Yearly);
         a.ai.save_subscription(TRIPO, Expiry::parse("2028-02-29"));
@@ -157,7 +157,7 @@ mod tests {
     fn custom_source_ids_are_local_even_after_removing_the_feed() {
         let mut local = Config::default();
         for key in ["https://example.invalid/private?token=fake-secret#Private", r"D:\private\usage.json#Private"] {
-            local.ai.accounts.insert(key.to_owned(), Seat::Bar);
+            local.ai.accounts.insert(key.to_owned(), Showing::Bar);
             local.ai.set_cycle(key, Cycle::Monthly);
             local.ai.save_subscription(key, Expiry::parse("2028-01-31"));
         }

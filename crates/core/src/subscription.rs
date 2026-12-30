@@ -251,11 +251,11 @@ mod tests {
 
     #[test]
     fn settings_survive_roundtrip_and_do_not_alias_codex_accounts() {
-        use crate::config::{Config, Seat};
+        use crate::config::{Config, Showing};
         assert_eq!(account("agy-Gemini"), account("agy-Claude/GPT"));
         let mut cfg = Config::default();
-        assert_eq!(cfg.ai.tripo, Seat::Hidden);
-        cfg.ai.tripo = Seat::Bar;
+        assert_eq!(cfg.ai.tripo, Showing::Hidden);
+        cfg.ai.tripo = Showing::Bar;
         cfg.ai.expires.insert("magpie-Codex-first".into(), "2027-03-31".into());
         cfg.ai.expires.insert("magpie-Codex-second".into(), "2027-04-20 13:00".into());
         let again: Config = toml::from_str(&toml::to_string(&cfg).unwrap()).unwrap();
