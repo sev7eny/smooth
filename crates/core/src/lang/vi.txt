@@ -991,6 +991,7 @@ Invalid date = Ngày không hợp lệ
 Previous date kept = Đã giữ ngày cũ
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Có thể thêm giờ. Enter để lưu, Esc để hủy. Để trống để xóa ngày.
 Studio credits = Điểm Tripo
+Estimated monthly grant = Dự kiến cấp điểm hằng tháng
 {points} credits expire on {date} = {points} điểm sẽ hết hạn vào {date}
 Tripo credits expiring soon = Điểm Tripo sắp hết hạn
 China site · Ego browser account = Trang Trung Quốc · tài khoản trong trình duyệt Ego

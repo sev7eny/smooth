@@ -989,6 +989,7 @@ Invalid date = 日期或時間無效
 Previous date kept = 已保留原來的日期
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = 可加上時間，例如 2027-03-15 18:30。按 Enter 儲存，Esc 取消，清空後按 Enter 移除日期。
 Studio credits = Tripo 點數
+Estimated monthly grant = 每月點數預計發放
 {points} credits expire on {date} = {points} 點將於 {date} 到期
 Tripo credits expiring soon = Tripo 點數即將到期
 China site · Ego browser account = 中國大陸站 · 使用在 Ego 登入的帳號

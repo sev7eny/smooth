@@ -989,6 +989,7 @@ Invalid date = 日時が無効です
 Previous date kept = 元の日付を保持しました
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = 時刻も指定できます。Enter で保存、Esc でキャンセル、空欄にして保存すると日付を削除します。
 Studio credits = Tripo クレジット
+Estimated monthly grant = 月間クレジット付与予定日
 {points} credits expire on {date} = {points} クレジットが {date} に失効します
 Tripo credits expiring soon = Tripo クレジットがまもなく失効します
 China site · Ego browser account = 中国向けサイト · Ego でログイン中のアカウント

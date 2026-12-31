@@ -987,6 +987,7 @@ Invalid date = Неверная дата
 Previous date kept = Прежняя дата сохранена
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Можно указать время. Enter — сохранить, Esc — отменить. Чтобы удалить дату, очистите поле.
 Studio credits = Кредиты Tripo
+Estimated monthly grant = Ожидаемое начисление за месяц
 {points} credits expire on {date} = Кредиты, срок действия которых истекает {date}: {points}
 Tripo credits expiring soon = Скоро истечёт срок действия кредитов Tripo
 China site · Ego browser account = Китайский сайт · аккаунт в браузере Ego

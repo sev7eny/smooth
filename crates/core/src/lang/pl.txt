@@ -985,6 +985,7 @@ Invalid date = Błędna data
 Previous date kept = Zachowano poprzednią datę
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Możesz dodać godzinę, np. 2027-03-15 18:30. Enter zapisuje, Esc anuluje. Wyczyść pole i zatwierdź, aby usunąć datę.
 Studio credits = Kredyty Tripo
+Estimated monthly grant = Planowane doładowanie miesięczne
 {points} credits expire on {date} = Liczba kredytów ważnych do {date}: {points}
 Tripo credits expiring soon = Kredyty Tripo wkrótce wygasną
 China site · Ego browser account = Wersja chińska · konto w Ego

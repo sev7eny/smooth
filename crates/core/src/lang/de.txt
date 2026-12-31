@@ -986,6 +986,7 @@ Invalid date = Ungültiges Datum
 Previous date kept = Bisheriges Datum beibehalten
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Uhrzeit optional. Eingabe speichert, Esc bricht ab. Zum Entfernen das Feld leeren.
 Studio credits = Tripo-Guthaben
+Estimated monthly grant = Monatsgutschrift voraussichtlich
 {points} credits expire on {date} = {points} Punkte verfallen am {date}
 Tripo credits expiring soon = Tripo-Guthaben läuft bald ab
 China site · Ego browser account = Chinesische Website · Konto im Ego-Browser

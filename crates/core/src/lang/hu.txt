@@ -987,6 +987,7 @@ Invalid date = Érvénytelen dátum
 Previous date kept = A korábbi dátum maradt
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Időpontot is megadhat. Enter: mentés, Esc: mégse. Ürítse ki a mezőt a dátum törléséhez.
 Studio credits = Tripo-kreditek
+Estimated monthly grant = Havi jóváírás várhatóan
 {points} credits expire on {date} = {points} kredit lejár ekkor: {date}
 Tripo credits expiring soon = A Tripo-kreditek hamarosan lejárnak
 China site · Ego browser account = Kínai oldal · fiók az Ego böngészőben

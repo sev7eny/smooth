@@ -990,6 +990,7 @@ Invalid date = Data inválida
 Previous date kept = Data anterior mantida
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Hora opcional. Enter guarda, Esc cancela. Esvazie o campo para remover a data.
 Studio credits = Créditos Tripo
+Estimated monthly grant = Crédito mensal previsto
 {points} credits expire on {date} = {points} créditos expiram em {date}
 Tripo credits expiring soon = Os créditos Tripo expiram em breve
 China site · Ego browser account = Site chinês · conta no navegador Ego

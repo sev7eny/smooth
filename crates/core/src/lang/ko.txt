@@ -988,6 +988,7 @@ Invalid date = 유효하지 않은 날짜
 Previous date kept = 이전 날짜 유지됨
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = 시간도 추가할 수 있습니다. Enter로 저장하고 Esc로 취소합니다. 날짜를 삭제하려면 입력란을 비우세요.
 Studio credits = Tripo 크레딧
+Estimated monthly grant = 월별 크레딧 지급 예정일
 {points} credits expire on {date} = {date}에 크레딧 {points}개가 만료됩니다
 Tripo credits expiring soon = Tripo 크레딧이 곧 만료됩니다
 China site · Ego browser account = 중국 사이트 · Ego 브라우저 계정

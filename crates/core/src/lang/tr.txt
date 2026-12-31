@@ -990,6 +990,7 @@ Invalid date = Geçersiz tarih
 Previous date kept = Önceki tarih korundu
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = İsterseniz saat ekleyin. Enter kaydeder, Esc iptal eder. Tarihi silmek için alanı boşaltın.
 Studio credits = Tripo kredileri
+Estimated monthly grant = Tahmini aylık yükleme
 {points} credits expire on {date} = {points} kredinin süresi {date} tarihinde dolacak
 Tripo credits expiring soon = Tripo kredilerinin süresi yakında dolacak
 China site · Ego browser account = Çin sitesi · Ego tarayıcısındaki hesap

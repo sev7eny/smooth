@@ -988,6 +988,7 @@ Invalid date = Invalid date
 Previous date kept = Previous date kept
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Add a time if needed. Enter saves, Esc cancels, clearing removes the date.
 Studio credits = Studio credits
+Estimated monthly grant = Alocare lunară estimată
 {points} credits expire on {date} = {points} credits expire on {date}
 Tripo credits expiring soon = Tripo credits expiring soon
 China site · Ego browser account = China site · Ego browser account

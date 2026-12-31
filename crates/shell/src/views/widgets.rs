@@ -474,7 +474,11 @@ fn expiry_label(ui: &Ui, h: &mut Rect, id: &str) {
         return;
     };
     let date = if expiry.day.y == st.today().y { format!("{}/{}", expiry.day.m, expiry.day.d) } else { expiry.day.key() };
-    let text = format!("{date} · {}", expiry.status(st.now));
+    let text = if id == subscription::TRIPO && expiry.days(st.now) > 0 {
+        format!("{} {}", tr("Subscription expiry"), expiry.day.key())
+    } else {
+        format!("{date} · {}", expiry.status(st.now))
+    };
     let w = (ui.p.measure(&text, 11.5, 500) + 22.0).min(h.w * 0.66);
     let mut r = h.cut_right(w);
     let color = if expiry.expired(st.now) {
@@ -490,11 +494,9 @@ fn expiry_label(ui: &Ui, h: &mut Rect, id: &str) {
 }
 
 fn studio_height(st: &State) -> f32 {
-    if st.tripo.expiry_line(st.now).is_some() {
-        102.0
-    } else {
-        80.0
-    }
+    let grant = st.cfg.ai.tripo_next_grant(st.today()).is_some();
+    let expiry = st.tripo.expiry_line(st.now).is_some();
+    80.0 + 22.0 * (u8::from(grant) + u8::from(expiry)) as f32
 }
 fn studio(ui: &mut Ui, r: Rect) {
     let st = ui.st;
@@ -517,6 +519,15 @@ fn studio(ui: &mut Ui, r: Rect) {
     if let Some((line, soon)) = studio.expiry_line(st.now) {
         let stamp = body.cut_bottom(22.0);
         ui.text(&line, stamp, 12.0, 500, if soon && !stale { c.warn } else { c.dim });
+    }
+    if let Some(day) = st.cfg.ai.tripo_next_grant(st.today()) {
+        let mut row = body.cut_bottom(22.0);
+        let days = day.days() - st.today().days();
+        let left = if days == 0 { tr("Today").into() } else { tr("{} days left").replace("{}", &days.to_string()) };
+        let date = format!("{} · {left}", day.key());
+        let width = ui.p.measure(&date, 12.0, 500) + 6.0;
+        ui.right(&date, row.cut_right(width), 12.0, 500, c.accent);
+        ui.text(tr("Estimated monthly grant"), row, 12.0, 500, c.text);
     }
     let mut points = studio.points();
     if stale {

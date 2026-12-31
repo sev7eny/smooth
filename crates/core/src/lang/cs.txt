@@ -986,6 +986,7 @@ Invalid date = Neplatné datum
 Previous date kept = Ponecháno původní datum
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Můžete přidat čas. Enter uloží, Esc zruší, vymazáním pole datum odstraníte.
 Studio credits = Kredity Tripo
+Estimated monthly grant = Odhad měsíčního přídělu
 {points} credits expire on {date} = Počet kreditů s platností do {date}: {points}
 Tripo credits expiring soon = Kredity Tripo brzy vyprší
 China site · Ego browser account = Čínský web · účet v prohlížeči Ego

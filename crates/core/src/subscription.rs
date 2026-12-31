@@ -137,6 +137,20 @@ impl crate::config::Ai {
         self.cycle(id).expiry(self.subscription_input(id))
     }
 
+    /// Estimate monthly credits within the paid term. A manual expiry supplies only
+    /// the day of the month, never a new subscription or a credit batch deadline.
+    pub fn tripo_next_grant(&self, today: Date) -> Option<Date> {
+        let end = self.expiry(TRIPO)?.day;
+        let anchor = Expiry::parse(self.subscription_input(TRIPO))?.day;
+        let manual = self.cycle(TRIPO) == Cycle::Manual;
+        if today >= end || (!manual && today < anchor) {
+            return None;
+        }
+        let months = (today.y - anchor.y) * 12 + i32::from(today.m) - i32::from(anchor.m);
+        let next = anchor.add_months(months + i32::from(today.d > anchor.d || (!manual && today == anchor)));
+        (next < end).then_some(next)
+    }
+
     pub fn pick_start(&mut self, id: &str, day: Option<Date>) {
         if self.cycle(id) == Cycle::Manual {
             return;
@@ -167,6 +181,36 @@ impl crate::config::Ai {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn tripo_monthly_grant_is_separate_from_the_saved_expiry() {
+        let mut ai = crate::config::Ai::default();
+        ai.expires.insert(TRIPO.into(), "2027-12-23".into());
+        let next = ai.tripo_next_grant(Date::new(2026, 12, 31));
+        assert_eq!(next, Some(Date::new(2027, 1, 23)));
+        assert_eq!(ai.expiry(TRIPO).unwrap().key(), "2027-12-23");
+        assert_eq!(ai.tripo_next_grant(Date::new(2027, 1, 23)), next);
+        assert_eq!(ai.tripo_next_grant(Date::new(2027, 1, 24)), Some(Date::new(2027, 2, 23)));
+        for day in [Date::new(2027, 11, 24), Date::new(2027, 12, 23), Date::new(2027, 12, 24)] {
+            assert_eq!(ai.tripo_next_grant(day), None);
+        }
+    }
+
+    #[test]
+    fn tripo_grants_keep_the_original_day_and_stay_within_the_paid_term() {
+        let mut ai = crate::config::Ai::default();
+        let today = Date::new(2028, 2, 1);
+        assert_eq!(ai.tripo_next_grant(today), None);
+        ai.save_subscription(TRIPO, Expiry::parse("2028-01-31 10:00"));
+        assert_eq!(ai.tripo_next_grant(today), None);
+        ai.set_cycle(TRIPO, Cycle::Yearly);
+        assert_eq!(ai.tripo_next_grant(Date::new(2028, 1, 30)), None);
+        assert_eq!(ai.tripo_next_grant(Date::new(2028, 1, 31)), Some(Date::new(2028, 2, 29)));
+        assert_eq!(ai.tripo_next_grant(today), Some(Date::new(2028, 2, 29)));
+        assert_eq!(ai.tripo_next_grant(Date::new(2028, 3, 1)), Some(Date::new(2028, 3, 31)));
+        ai.pick_start(TRIPO, Some(Date::new(2027, 1, 31)));
+        assert_eq!(ai.tripo_next_grant(Date::new(2027, 2, 1)), Some(Date::new(2027, 2, 28)));
+    }
+
     #[test]
     fn picking_a_start_keeps_the_time_and_the_separate_manual_expiry() {
         let mut ai = crate::config::Ai::default();

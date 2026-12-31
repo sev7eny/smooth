@@ -992,6 +992,7 @@ Invalid date = Date non valide
 Previous date kept = Date précédente conservée
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = Heure facultative. Entrée pour enregistrer, Échap pour annuler. Videz le champ pour supprimer la date.
 Studio credits = Crédits Tripo
+Estimated monthly grant = Crédit mensuel prévu
 {points} credits expire on {date} = {points} crédits expirent le {date}
 Tripo credits expiring soon = Les crédits Tripo expirent bientôt
 China site · Ego browser account = Site chinois · compte dans le navigateur Ego

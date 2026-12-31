@@ -989,6 +989,7 @@ Invalid date = 日期或时间无效
 Previous date kept = 已保留原来的日期
 Add a time if needed. Enter saves, Esc cancels, clearing removes the date. = 可加时分，如 2027-03-15 18:30。回车保存，Esc 取消，清空后回车移除日期。
 Studio credits = Tripo 积分
+Estimated monthly grant = 月度积分预计发放
 {points} credits expire on {date} = {points} 积分将于 {date} 到期
 Tripo credits expiring soon = Tripo 积分即将到期
 China site · Ego browser account = 国内站 · 使用 Ego 中登录的账号
